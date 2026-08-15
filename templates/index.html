@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chatbot Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="app">
+<section class="chat-card">
+<header class="header">
+<div class="avatar">AI</div>
+<div><h1>AI Chatbot Assistant</h1><p>Local Python NLP Assistant</p></div>
+<span class="status">● Online</span>
+</header>
+<div id="chat" class="chat">
+<div class="message bot"><div class="bubble">Hello! I'm your AI Chatbot Assistant. Ask me about Python, Flask, NLP, REST APIs, or simply say hello.</div></div>
+</div>
+<div class="suggestions">
+<button onclick="sendSuggestion('What can you do?')">What can you do?</button>
+<button onclick="sendSuggestion('What is Python?')">What is Python?</button>
+<button onclick="sendSuggestion('What is NLP?')">What is NLP?</button>
+</div>
+<form id="chatForm" class="input-area">
+<input id="message" type="text" placeholder="Type your message..." autocomplete="off" required>
+<button type="submit">Send</button>
+</form>
+</section>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+const form=document.getElementById("chatForm"),input=document.getElementById("message"),chat=document.getElementById("chat");
+function addMessage(text,sender){const w=document.createElement("div");w.className=`message ${sender}`;const b=document.createElement("div");b.className="bubble";b.textContent=text;w.appendChild(b);chat.appendChild(w);chat.scrollTop=chat.scrollHeight;}
+async function sendMessage(message){addMessage(message,"user");try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});const d=await r.json();addMessage(d.reply||"Something went wrong.","bot")}catch(e){addMessage("I could not connect to the local Flask server. Please check that the application is running.","bot")}}
+form.addEventListener("submit",e=>{e.preventDefault();const m=input.value.trim();if(!m)return;input.value="";sendMessage(m)});
+function sendSuggestion(message){sendMessage(message)}
